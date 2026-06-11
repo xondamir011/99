@@ -1,0 +1,26 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Ali",
+      "premium": true
+    },
+    {
+      "id": "2",
+      "name": "Xondamir",
+      "premium": false
+    }
+  ],
+  "features": {
+    "basic": [
+      "Post yozish",
+      "Profil sozlamalari",
+      "Komentga gif yozish"
+    ],
+    "premium": [
+      "Emojilar qoshish",
+      "Profil nishoni",
+      "Statistikani korish"
+    ]
+  }
+}

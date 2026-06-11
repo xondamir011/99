@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XM Trading</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background: #0d1117;
+      color: white;
+      padding-bottom: 20px;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    #chart {
+      max-width: 700px;
+      margin: 30px auto;
+    }
+    .btns {
+      margin-top: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .big {
+      width: 800px;
+      height: 500px;
+    }
+    .buy { background: lime; color: black ;}
+    .sell { background: red; color: white; }
+    select {
+      padding: 5px 10px;
+      margin-top: 15px;
+      font-size: 16px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📈 Trading Game</h1>
+
+  <label>Valyuta tanlang:</label>
+  <select id="currencySelect">
+    <option value="$">USD</option>
+    <option value="so'm">UZS</option>
+  </select>
+
+  <canvas class="big" id="chart"></canvas>
+
+  <p id="price"></p>
+
+  <div class="btns">
+    <button class="buy" id="buyBtn">Sotib olish</button>
+    <button class="sell" id="sellBtn">Sotish</button>
+    <button id="closeBtn">❌Close Trading</button>
+  </div>
+
+  <h3 id="status">Savdo ochilmagan</h3>
+  <p id="result"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>

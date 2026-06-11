@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+  <link rel="icon" href="desktop-wallpaper-the-lighted-bridge-to-terabithia-2007-thumbnail.jpg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shashka o'yini</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgb(188, 3, 205);
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(8, 60px);
+      grid-template-rows: repeat(8, 60px);
+      border: 5px solid #222;
+      margin-top: 20px;
+    }
+    .cell {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .black { background: #444; }
+    .white { background: #eee; }
+    .piece {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .red { background: red; }   /* Sen */
+    .blue { background: blue; } /* Kompyuter */
+    .selected { outline: 3px solid yellow; }
+    #status {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .winner{
+     font-size: 28px;
+     font-weight: bold;
+     text-align: center;
+     margin-top: 20px;
+     color: aqua;
+    }
+  </style>
+</head>
+<body>
+
+  <h1> Men (🔴) vs Kompyuter (🔵)</h1>
+  <div class="board" id="board"></div>
+    <div class="winner" id="winner"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html> 

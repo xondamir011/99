@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Simple Solitaire</title>
+<style>
+  :root{
+    --green:#2e8b57;
+    --card-w:90px;
+    --card-h:120px;
+    --bg:#1b2832;
+    --table:#0f1720;
+    --face:#fff;
+  }
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#0036a0,#ffffff);font-family:Inter,system-ui,Segoe UI,Arial;}
+  .board{max-width:1200px;margin:18px auto;padding:14px; color:var(--face);}
+  .top-row{display:flex;gap:18px;align-items:center;margin-bottom:18px;}
+  .pile{width:var(--card-w);height:var(--card-h);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.6);background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:visible;}
+  .piles-row{display:flex;gap:12px;}
+  .tableau{display:flex;gap:12px;margin-top:20px;align-items:flex-start;}
+  .col{width:var(--card-w);min-height:40px;position:relative;}
+  .card{width:var(--card-w);height:var(--card-h);border-radius:8px;background:#fff;color:#111;font-weight:700;display:flex;flex-direction:column;justify-content:space-between;padding:6px;box-shadow:0 6px 14px rgba(0,0,0,.6);position:absolute;left:0;top:0;user-select:none;touch-action:none;}
+  .card.back{background:linear-gradient(135deg,#0b74a6,#073b57);color:#fff;}
+  .card.red{color:#b30f0f;}
+  .small{font-size:12px;opacity:.85;}
+  .rank{font-size:20px;}
+  .suit{font-size:18px;opacity:.9}
+  .stack-offset{--offset:28px}
+  .col .card{cursor:grab}
+  .dragging{pointer-events:none;transform:scale(1.05);z-index:9999;box-shadow:0 20px 40px rgba(0,0,0,.6)}
+  .info{margin-left:auto;color:#a8bdc6}
+  .center{display:flex;align-items:center;gap:12px}
+  .badge{background:#0f1720;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.04);font-size:13px}
+  .hint{font-size:13px;color:#bcd;}
+  .msg{margin-top:12px;color:#b7e6c9;font-weight:700}
+  /* responsive */
+  @media(max-width:850px){
+    .board{padding:10px}
+    .piles-row{gap:10px}
+    .tableau{gap:8px}
+    :root{--card-w:70px;--card-h:98px}
+  }
+</style>
+</head>
+<body>
+  <div class="board">
+    <div class="top-row">
+      <div class="piles-row">
+        <div id="stock" class="pile" title="Stock (click to draw)"></div>
+        <div id="waste" class="pile" title="Waste"></div>
+      </div>
+
+      <div style="width:24px"></div>
+
+      <div class="piles-row" id="foundations">
+        <div class="pile" data-suit="♠" title="Spades"></div>
+        <div class="pile" data-suit="♥" title="Hearts"></div>
+        <div class="pile" data-suit="♦" title="Diamonds"></div>
+        <div class="pile" data-suit="♣" title="Clubs"></div>
+      </div>
+
+      <div class="info">
+        <div class="center">
+          <div class="badge" id="moves">Moves: 0</div>
+          <div style="width:12px"></div>
+          <button id="restart">Restart</button>
+        </div>
+        <div class="hint">Click stock to draw. Drag cards or stacks to valid places.</div>
+      </div>
+    </div>
+
+    <div class="tableau" id="tableau"></div>
+
+    <div class="msg" id="message"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
